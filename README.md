@@ -30,6 +30,17 @@ simultaneously.
   session-bypass scripts.
 
 ------------------------------------------------------------------------
+GENERATING THE AI CODE MAP
+------------------------------------------------------------------------
+The repository includes a compact, AST-generated source map for AI tools
+and developers. It summarizes the TypeScript source tree, exported symbols,
+imports, and Playwright test profiles without copying source contents or
+local storage state.
+
+Run `npm run codemap` to generate or refresh `CODEMAP.md` after changing
+the source structure or exports.
+
+------------------------------------------------------------------------
 REPOSITORY STRUCTURE
 ------------------------------------------------------------------------
 playwright-hybrid-fixtures-framework/
