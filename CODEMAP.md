@@ -14,6 +14,10 @@ src/
   - [`global.fixture.ts`](./src/fixtures/global.fixture.ts)
 - `helpers/`
   - [`common.helpers.ts`](./src/helpers/common.helpers.ts)
+- `mcp/`
+  - [`generated-tools.ts`](./src/mcp/generated-tools.ts)
+  - [`server.ts`](./src/mcp/server.ts)
+  - [`types.ts`](./src/mcp/types.ts)
 - `pages/`
   - [`base.page.ts`](./src/pages/base.page.ts)
   - `project_1/`
@@ -62,6 +66,21 @@ src/
 ### [`src/helpers/common.helpers.ts`](./src/helpers/common.helpers.ts)
 
 - Exports: `CommonHelpers`
+- Imports: None
+
+### [`src/mcp/generated-tools.ts`](./src/mcp/generated-tools.ts)
+
+- Exports: `generatedTools`
+- Imports: `./types`
+
+### [`src/mcp/server.ts`](./src/mcp/server.ts)
+
+- Exports: None
+- Imports: `./generated-tools`, `./types`, `@modelcontextprotocol/sdk/server/index.js`, `@modelcontextprotocol/sdk/server/stdio.js`, `@modelcontextprotocol/sdk/types.js`, `@playwright/test`
+
+### [`src/mcp/types.ts`](./src/mcp/types.ts)
+
+- Exports: `GeneratedTool`, `ToolParameterType`
 - Imports: None
 
 ### [`src/pages/base.page.ts`](./src/pages/base.page.ts)

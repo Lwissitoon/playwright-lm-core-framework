@@ -37,6 +37,39 @@ Run `npm run codemap` to generate or refresh `CODEMAP.md` after changing
 the source structure or exports.
 
 ------------------------------------------------------------------------
+GENERATING AN MCP SERVER FROM PAGE OBJECTS
+------------------------------------------------------------------------
+The framework can generate MCP tools from exported Page Object classes in
+`src/pages/project_*/**/*.page.ts`. It exposes public methods with supported
+primitive arguments (`string`, `number`, and `boolean`) and read-text /
+visibility tools for public getters typed as Playwright `Locator`.
+
+* `npm run mcp:generate` refreshes `src/mcp/generated-tools.ts`.
+* `npm run mcp` regenerates the tools, compiles the project, and starts the
+  Playwright MCP server over standard input/output.
+
+For a VS Code workspace MCP configuration, run the launcher directly so npm's
+command banner cannot interfere with the stdio protocol:
+
+```json
+{
+  "servers": {
+    "playwright-pom": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/run-mcp.cjs"]
+    }
+  }
+}
+```
+
+Each project gets its own headless browser context. Call its `<project>_navigate`
+tool with the application URL before invoking page-object actions. Tool
+arguments are supplied by the MCP client; the server does not read or expose
+the framework's configured credentials. Install Chromium once with
+`npx playwright install chromium` before starting the server.
+
+------------------------------------------------------------------------
 REPOSITORY STRUCTURE
 ------------------------------------------------------------------------
 ```text
