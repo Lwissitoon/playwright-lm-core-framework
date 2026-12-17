@@ -112,7 +112,8 @@ GENERATING VISUAL REPORTING (ALLURE REPORT)
 ------------------------------------------------------------------------
 The framework cleans out historic run logs, compiles your results to the
 allure-results folder, and bundles them into an interactive HTML 
-visualization matrix.
+visualization matrix. Failed tests include screenshots, video, and Playwright
+traces in their Allure results when those artifacts are available.
 
 1. Compile execution results:
    npm run report:generate
