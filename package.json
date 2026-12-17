@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:report": "node scripts/test-report.cjs",
     "clear:reports": "rimraf allure-results allure-report",
     "codemap": "node scripts/generate-code-map.cjs",
     "mcp:generate": "node scripts/generate-mcp-tools.cjs && npx tsc --noEmit",

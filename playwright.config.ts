@@ -5,8 +5,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [
     ['line'],
-    ['allure-playwright', { outputFolder: 'allure-results', ignoredTests: [/\.setup\./ ]}]
+    ['./src/reporters/allure-playwright-reporter.ts', { outputFolder: 'allure-results', ignoredTests: [/\.setup\./ ]}]
   ],
+  use: {
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'retain-on-failure',
+  },
   projects: [
 
         {
