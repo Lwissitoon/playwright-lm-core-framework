@@ -28,6 +28,7 @@ src/
     - [`p2.factory.ts`](./src/pages/project_2/p2.factory.ts)
 - `tests/`
   - `project_1/`
+    - [`login-mcp.spec.ts`](./src/tests/project_1/login-mcp.spec.ts)
     - [`login.spec.ts`](./src/tests/project_1/login.spec.ts)
     - [`project1.fixture.ts`](./src/tests/project_1/project1.fixture.ts)
   - `project_2/`
@@ -76,11 +77,11 @@ src/
 ### [`src/mcp/server.ts`](./src/mcp/server.ts)
 
 - Exports: None
-- Imports: `./generated-tools`, `./types`, `@modelcontextprotocol/sdk/server/index.js`, `@modelcontextprotocol/sdk/server/stdio.js`, `@modelcontextprotocol/sdk/types.js`, `@playwright/test`
+- Imports: `../config/env.config`, `./generated-tools`, `./types`, `@modelcontextprotocol/sdk/server/index.js`, `@modelcontextprotocol/sdk/server/stdio.js`, `@modelcontextprotocol/sdk/types.js`, `@playwright/test`, `node:child_process`, `node:path`
 
 ### [`src/mcp/types.ts`](./src/mcp/types.ts)
 
-- Exports: `GeneratedTool`, `ToolParameterType`
+- Exports: `GeneratedTool`, `GeneratedToolParameter`, `ToolParameterType`, `ToolParameterValue`, `ToolPrimitiveType`
 - Imports: None
 
 ### [`src/pages/base.page.ts`](./src/pages/base.page.ts)
@@ -90,7 +91,7 @@ src/
 
 ### [`src/pages/project_1/login.page.ts`](./src/pages/project_1/login.page.ts)
 
-- Exports: `Project2LoginPage`
+- Exports: `LoginVerificationEvidence`, `Project1LoginPage`
 - Imports: `../base.page`, `@playwright/test`
 
 ### [`src/pages/project_1/p1.factory.ts`](./src/pages/project_1/p1.factory.ts)
@@ -107,6 +108,11 @@ src/
 
 - Exports: `Project2App`
 - Imports: `./login.page`, `@playwright/test`
+
+### [`src/tests/project_1/login-mcp.spec.ts`](./src/tests/project_1/login-mcp.spec.ts)
+
+- Exports: None
+- Imports: `./project1.fixture`
 
 ### [`src/tests/project_1/login.spec.ts`](./src/tests/project_1/login.spec.ts)
 

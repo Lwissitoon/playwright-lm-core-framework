@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "playwright-pom": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/run-mcp.cjs"]
+    }
+  }
+}

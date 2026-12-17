@@ -69,6 +69,49 @@ arguments are supplied by the MCP client; the server does not read or expose
 the framework's configured credentials. Install Chromium once with
 `npx playwright install chromium` before starting the server.
 
+The Project 1 student-login page-object action is also exposed as the
+`project_1_login_login_and_verify` tool. It accepts `url`, `email`, and `pass`,
+then navigates, submits the login form, and waits for the success message. This
+lets the model run that complete workflow with one tool call. The original
+step-by-step Playwright testcase remains in `login.spec.ts`; the combined
+workflow is tested separately in `login-mcp.spec.ts` so their behavior can be
+compared.
+
+The generator also exposes each supported Playwright testcase file as a
+test-runner tool, for example `project_1_run_playwright_spec_login_mcp`. This tool
+executes the testcase file with its configured Playwright project and returns
+the test output. Unlike the POM workflow tool, it runs the test suite in a
+separate Playwright process rather than sharing the MCP browser session.
+
+Natural-language MCP testcases can also be added as
+`src/testcases/project_*/<name>.testcase.md`. Use the required front matter
+fields `project`, `pageObject`, `class`, and `method` to bind the testcase to a
+supported Page Object action. The Markdown title and description become the
+MCP tool name and description; its arguments are derived from the action's
+TypeScript signature and JSDoc. Use `defaults` to bind expected values from the
+testcase itself to method parameters. Optionally add `config` and `configMap`
+fields to resolve inputs from `EnvConfig` without exposing credential values
+to the model. The Project 1 login testcase uses these so its expected heading
+comes from the Markdown case and its URL and credentials come from
+`EnvConfig.project1`; callers may supply optional overrides for the latter.
+For example,
+`successful-login.testcase.md` generates
+`project_1_run_natural_testcase_successful_student_login`. This is the tool to
+use for requests like "Run the successful student login testcase"; it is
+distinct from tools that execute Playwright `.spec.ts` files.
+
+On success, this testcase tool applies the heading and URL-fragment assertions
+declared in the Markdown `defaults` field, then returns the expected and
+observed values, page title, final URL, and a browser screenshot image as MCP
+evidence. It reports failure instead of a success-shaped response when either
+assertion fails. Restart the MCP server after rebuilding to load the updated
+testcase assertions and evidence response.
+
+For step-by-step instructions, see:
+
+* [Creating MCP Tools from POM Workflows](docs/MCP-POM-WORKFLOWS.md)
+* [Creating MCP Tools from Markdown Testcases](docs/MCP-MARKDOWN-TESTCASES.md)
+
 ------------------------------------------------------------------------
 REPOSITORY STRUCTURE
 ------------------------------------------------------------------------

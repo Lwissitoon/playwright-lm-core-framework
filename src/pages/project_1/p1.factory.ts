@@ -1,20 +1,20 @@
 import { Page } from '@playwright/test';
-import { Project2LoginPage } from './login.page';
+import { Project1LoginPage } from './login.page';
 
 export class Project1App {
   private readonly page: Page;
-  private _loginPage?: Project2LoginPage;
+  private _loginPage?: Project1LoginPage;
 
   constructor(page: Page) {
     this.page = page;
   }
 
   /**
-   * Lazy initialization of Project 2 LoginPage class container instance.
+   * Lazy initialization of the Project 1 login page object.
    */
-  get loginPage(): Project2LoginPage {
+  get loginPage(): Project1LoginPage {
     if (!this._loginPage) {
-      this._loginPage = new Project2LoginPage(this.page);
+      this._loginPage = new Project1LoginPage(this.page);
     }
     return this._loginPage;
   }
